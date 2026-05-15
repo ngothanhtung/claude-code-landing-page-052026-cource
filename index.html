@@ -152,9 +152,21 @@
     ::-webkit-scrollbar-thumb:hover { background: #DF6B33; }
 
     /* Focus styles */
-    input:focus, button:focus {
+    input:focus, select:focus, button:focus {
       outline: 2px solid #DF6B33;
       outline-offset: 2px;
+    }
+
+    /* Select arrow */
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A0A0B0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+    select option {
+      background: #13141F;
+      color: #FFFFFF;
     }
 
     /* Hero terminal visual */
@@ -726,6 +738,28 @@
               <p id="phone-error" class="text-xs mt-1.5 hidden" style="color: #ef4444;" role="alert">Số điện thoại không hợp lệ.</p>
             </div>
 
+            <div>
+              <label for="consult-topic" class="block text-sm font-medium mb-2">Nội dung cần tư vấn <span style="color: #DF6B33;" aria-hidden="true">*</span></label>
+              <select
+                id="consult-topic"
+                name="consult-topic"
+                required
+                class="w-full px-4 py-3 rounded-xl text-sm transition-colors appearance-none cursor-pointer"
+                style="background: #13141F; border: 1px solid #1F2030; color: #FFFFFF;"
+                aria-required="true"
+                aria-describedby="consult-topic-error"
+              >
+                <option value="" disabled selected>Chọn nội dung bạn quan tâm</option>
+                <option value="khoa-hoc">Tìm hiểu về khóa học</option>
+                <option value="hoc-phi">Học phí & ưu đãi</option>
+                <option value="lich-hoc">Lịch học & hình thức đào tạo</option>
+                <option value="nguoi-moi">Người mới bắt đầu — chưa biết gì về lập trình</option>
+                <option value="chung-chi">Chứng chỉ & cơ hội nghề nghiệp</option>
+                <option value="khac">Khác</option>
+              </select>
+              <p id="consult-topic-error" class="text-xs mt-1.5 hidden" style="color: #ef4444;" role="alert">Vui lòng chọn nội dung cần tư vấn.</p>
+            </div>
+
             <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2 font-semibold text-white py-3.5 rounded-xl text-base" style="background-color: #DF6B33;" aria-label="Đăng ký khóa học ngay">
               Đăng Ký Ngay
               <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
@@ -1071,6 +1105,7 @@
       const fullnameInput = document.getElementById('fullname');
       const emailInput = document.getElementById('email');
       const phoneInput = document.getElementById('phone');
+      const consultTopicInput = document.getElementById('consult-topic');
 
       fullnameInput.addEventListener('blur', () => {
         showError('fullname', !fullnameInput.value.trim());
@@ -1081,6 +1116,9 @@
       phoneInput.addEventListener('blur', () => {
         showError('phone', !validatePhone(phoneInput.value));
       });
+      consultTopicInput.addEventListener('blur', () => {
+        showError('consult-topic', !consultTopicInput.value);
+      });
 
       registerForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1088,6 +1126,7 @@
         const fullname = fullnameInput.value.trim();
         const email = emailInput.value.trim();
         const phone = phoneInput.value.trim();
+        const consultTopic = consultTopicInput.value;
 
         let valid = true;
 
@@ -1110,6 +1149,13 @@
           valid = false;
         } else {
           showError('phone', false);
+        }
+
+        if (!consultTopic) {
+          showError('consult-topic', true);
+          valid = false;
+        } else {
+          showError('consult-topic', false);
         }
 
         if (valid) {
