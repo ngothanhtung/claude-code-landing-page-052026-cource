@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(landing-page-generator)",
+      "Skill(landing-page-generator:*)"
+    ]
+  }
+}

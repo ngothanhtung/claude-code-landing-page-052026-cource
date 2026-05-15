@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow & Grace Spa — Nơi tỏa sáng vẻ đẹp riêng của bạn | Đà Nẵng</title>
+  <meta name="description" content="Glow & Grace Spa Đà Nẵng — Chăm sóc sắc đẹp chuyên nghiệp. Massage thư giãn, chăm sóc da mặt, body treatment cao cấp. Đặt lịch ngay hôm nay.">
+  <meta property="og:title" content="Glow & Grace Spa — Nơi tỏa sáng vẻ đẹp riêng của bạn">
+  <meta property="og:description" content="Trải nghiệm liệu trình spa cao cấp tại Đà Nẵng. Massage, chăm sóc da, body treatment bởi chuyên gia hàng đầu.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0A0A14">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0A0A14',
+            'bg-card': '#13131F',
+            'border-color': '#1F2030',
+            primary: '#F9C80E',
+            'primary-hover': '#D4AE0D',
+            'text-main': '#FFFFFF',
+            'text-muted': '#9CA3AF',
+            'footer-bg': '#050609',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0A0A14;
+      color: #FFFFFF;
+    }
+    .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #F9C80E, #FFF3B0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glow-box {
+      box-shadow: 0 0 80px rgba(249, 200, 14, 0.25);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-scrolled {
+      background: rgba(10, 10, 20, 0.98) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-hover {
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      border-color: #F9C80E;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(249, 200, 14, 0.12);
+    }
+
+    .btn-primary {
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background-color: #D4AE0D; }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-outline {
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-outline:hover { border-color: #F9C80E; color: #F9C80E; }
+    .btn-outline:active { transform: scale(0.98); }
+
+    details summary .chevron {
+      transition: transform 0.3s ease;
+    }
+    details[open] summary .chevron {
+      transform: rotate(180deg);
+    }
+    details summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details summary::-webkit-details-marker { display: none; }
+
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    details[open] .faq-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .mobile-menu.open { max-height: 400px; }
+
+    .counter-value { display: inline-block; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0A0A14; }
+    ::-webkit-scrollbar-thumb { background: #1F2030; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F9C80E; }
+
+    input:focus, select:focus, textarea:focus, button:focus {
+      outline: 2px solid #F9C80E;
+      outline-offset: 2px;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 40px;
+    }
+    select option {
+      background: #13131F;
+      color: #FFFFFF;
+    }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.5rem;
+    }
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1.5rem;
+      border: 1px solid rgba(249, 200, 14, 0.2);
+    }
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1.5rem;
+    }
+
+    .stats-bar {
+      border-top: 1px solid #1F2030;
+      border-bottom: 1px solid #1F2030;
+    }
+
+    .cta-gradient {
+      background: linear-gradient(180deg, #0A0A14 0%, #13131F 50%, #0A0A14 100%);
+    }
+
+    .service-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    .team-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #F9C80E;
+    }
+  </style>
+</head>
+<body class="font-body antialiased">
+
+  <!-- ==================== 1. NAVIGATION ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background: rgba(10, 10, 20, 0.85); backdrop-filter: blur(12px);">
+    <nav class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <div class="flex items-center justify-between h-16 lg:h-18">
+        <!-- Logo -->
+        <a href="#" class="font-heading font-extrabold text-2xl flex items-center gap-2" style="color: #F9C80E;" aria-label="Glow & Grace Spa - Trang chủ">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="14" cy="14" r="12" stroke="#F9C80E" stroke-width="2"/>
+            <path d="M14 6 C14 6, 10 10, 10 14 C10 17, 12 19, 14 22 C16 19, 18 17, 18 14 C18 10, 14 6, 14 6Z" fill="#F9C80E"/>
+          </svg>
+          Glow & Grace
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#dich-vu" class="text-sm font-medium transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#9CA3AF'">Dịch vụ</a>
+          <a href="#trai-nghiem" class="text-sm font-medium transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#9CA3AF'">Trải nghiệm</a>
+          <a href="#doi-tuong" class="text-sm font-medium transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#9CA3AF'">Đối tượng</a>
+          <a href="#faq" class="text-sm font-medium transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF'" onmouseout="this.style.color='#9CA3AF'">FAQ</a>
+        </div>
+
+        <!-- Desktop CTA -->
+        <a href="#dat-lich" class="hidden lg:inline-flex btn-primary items-center gap-2 text-sm font-semibold text-black px-5 py-2.5 rounded-lg" style="background-color: #F9C80E;" aria-label="Đặt lịch spa ngay">
+          Đặt Lịch Ngay
+          <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+
+        <!-- Mobile Hamburger -->
+        <button id="menu-toggle" class="lg:hidden p-2 rounded-lg transition-colors" style="color: #9CA3AF;" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu" class="w-6 h-6" id="menu-icon" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden" role="navigation" aria-label="Mobile navigation">
+        <div class="pb-4 space-y-1">
+          <a href="#dich-vu" class="block px-4 py-3 text-sm font-medium rounded-lg transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF';this.style.background='#13131F'" onmouseout="this.style.color='#9CA3AF';this.style.background='transparent'">Dịch vụ</a>
+          <a href="#trai-nghiem" class="block px-4 py-3 text-sm font-medium rounded-lg transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF';this.style.background='#13131F'" onmouseout="this.style.color='#9CA3AF';this.style.background='transparent'">Trải nghiệm</a>
+          <a href="#doi-tuong" class="block px-4 py-3 text-sm font-medium rounded-lg transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF';this.style.background='#13131F'" onmouseout="this.style.color='#9CA3AF';this.style.background='transparent'">Đối tượng</a>
+          <a href="#faq" class="block px-4 py-3 text-sm font-medium rounded-lg transition-colors" style="color: #9CA3AF;" onmouseover="this.style.color='#FFFFFF';this.style.background='#13131F'" onmouseout="this.style.color='#9CA3AF';this.style.background='transparent'">FAQ</a>
+          <div class="pt-2 px-4">
+            <a href="#dat-lich" class="block text-center btn-primary text-sm font-semibold text-black px-5 py-3 rounded-lg" style="background-color: #F9C80E;">Đặt Lịch Ngay</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="pt-24 lg:pt-32 pb-12 lg:pb-16 px-4 sm:px-6 lg:px-8" aria-labelledby="hero-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center">
+          <!-- Left Column (55%) -->
+          <div class="lg:col-span-3 space-y-6">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium" style="background: rgba(249, 200, 14, 0.12); color: #F9C80E; border: 1px solid rgba(249, 200, 14, 0.25);">
+              <span aria-hidden="true">&#10024;</span> Mở cửa 9:00 - 21:00, 7/7
+            </div>
+
+            <!-- H1 -->
+            <h1 id="hero-heading" class="font-heading font-extrabold leading-tight" style="font-size: clamp(32px, 5vw, 52px);">
+              Tỏa sáng <span class="gradient-text">vẻ đẹp riêng</span> của bạn mỗi ngày
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base lg:text-lg leading-relaxed max-w-xl" style="color: #9CA3AF;">
+              Glow & Grace Spa mang đến trải nghiệm chăm sóc sắc đẹp cao cấp — từ massage thư giãn, chăm sóc da mặt đến body treatment chuyên sâu, giúp bạn tái tạo năng lượng và tự tin tỏa sáng.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <a href="#dat-lich" class="btn-primary inline-flex items-center justify-center gap-2 font-semibold text-black px-6 py-3.5 rounded-xl text-base" style="background-color: #F9C80E;" aria-label="Đặt lịch spa ngay">
+                Đặt Lịch Ngay
+                <i data-lucide="arrow-right" class="w-5 h-5" aria-hidden="true"></i>
+              </a>
+              <a href="#dich-vu" class="btn-outline inline-flex items-center justify-center gap-2 font-medium text-white px-6 py-3.5 rounded-xl text-base border" style="border-color: #1F2030;" aria-label="Khám phá dịch vụ spa">
+                <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+                Khám Phá Dịch Vụ
+              </a>
+            </div>
+
+            <!-- Rating -->
+            <div class="flex items-center gap-3 pt-2">
+              <div class="flex items-center gap-1" aria-label="5 sao đánh giá">
+                <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              </div>
+              <span class="text-sm" style="color: #9CA3AF;">4.9/5 từ 850+ khách hàng</span>
+            </div>
+          </div>
+
+          <!-- Right Column (45%) - Hero Image -->
+          <div class="lg:col-span-2 flex justify-center lg:justify-end">
+            <div class="hero-image glow-box w-full max-w-sm aspect-[3/4] lg:aspect-[3/4]" aria-hidden="true">
+              <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt="Phụ nữ thư giãn tại spa cao cấp" loading="eager">
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar grid grid-cols-3 mt-12 lg:mt-16" aria-label="Thống kê spa">
+          <div class="text-center py-5 lg:py-6 px-4">
+            <p class="font-heading font-extrabold text-3xl lg:text-4xl counter-value" style="color: #F9C80E;" data-target="850" data-suffix="+">0</p>
+            <p class="text-xs lg:text-sm mt-1" style="color: #9CA3AF;">Khách hàng</p>
+          </div>
+          <div class="text-center py-5 lg:py-6 px-4 border-l border-r" style="border-color: #1F2030;">
+            <p class="font-heading font-extrabold text-3xl lg:text-4xl counter-value" style="color: #F9C80E;" data-target="12" data-suffix=" dịch vụ">0</p>
+            <p class="text-xs lg:text-sm mt-1" style="color: #9CA3AF;">Dịch vụ đa dạng</p>
+          </div>
+          <div class="text-center py-5 lg:py-6 px-4">
+            <p class="font-heading font-extrabold text-3xl lg:text-4xl" style="color: #F9C80E;">
+              <span class="counter-value" data-target="8" data-suffix=" năm">0</span>
+            </p>
+            <p class="text-xs lg:text-sm mt-1" style="color: #9CA3AF;">Kinh nghiệm</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROBLEM / WHY SPA ==================== -->
+    <section id="vi-sao" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="problem-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-6">
+          <h2 id="problem-heading" class="font-heading font-bold" style="font-size: clamp(24px, 4vw, 36px);">Tại Sao Bạn Cần Chăm Sóc Spa?</h2>
+        </div>
+        <div class="reveal text-center mb-10 lg:mb-14 max-w-xl mx-auto">
+          <p style="color: #9CA3AF;">Cuộc sống bận rộn khiến cơ thể và làn da cần được nghỉ ngơi, tái tạo đúng cách</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 lg:gap-6 max-w-4xl mx-auto">
+          <!-- Card 1 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="brain" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-2">Giảm stress & cân bằng tinh thần</h3>
+              <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Massage và aromatherapy giúp giải tỏa căng thẳng, cải thiện giấc ngủ và mang lại cảm giác thư thái lâu dài.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="sparkles" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-2">Cải thiện làn da & vóc dáng</h3>
+              <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Các liệu trình body scrub, wrap và chăm sóc da mặt giúp da sáng mịn, săn chắc và trẻ hóa từ bên trong.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="heart-pulse" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-2">Tăng cường tuần hoàn máu</h3>
+              <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Massage bấm huyệt và các kỹ thuật bodywork cải thiện lưu thông máu, thải độc tố và tăng cường miễn dịch.</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="gem" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-2">Đầu tư cho bản thân xứng đáng</h3>
+              <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Chăm sóc sắc đẹp là hình thức tự yêu thương. Mỗi giờ tại Glow & Grace là khoảnh khắc riêng tư dành cho bạn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SERVICES SECTION ==================== -->
+    <section id="dich-vu" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="services-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-6">
+          <h2 id="services-heading" class="font-heading font-bold" style="font-size: clamp(24px, 4vw, 36px);">Dịch Vụ Nổi Bật Tại Glow & Grace</h2>
+        </div>
+        <div class="reveal text-center mb-10 lg:mb-14 max-w-2xl mx-auto">
+          <p class="leading-relaxed" style="color: #9CA3AF;">
+            Mỗi liệu trình được thiết kế riêng biệt bởi chuyên gia spa hàng đầu, sử dụng sản phẩm organic cao cấp nhập khẩu
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 max-w-5xl mx-auto">
+          <!-- Service 1 -->
+          <div class="reveal card-hover rounded-xl overflow-hidden" style="background: #13131F; border: 1px solid #1F2030;">
+            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600&q=80" alt="Massage đá nóng thư giãn" class="service-img" loading="lazy">
+            <div class="p-5 lg:p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-heading font-semibold text-base">Massage Đá Nóng</h3>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold text-black" style="background: #F9C80E;">Bán chạy</span>
+              </div>
+              <p class="text-sm leading-relaxed mb-3" style="color: #9CA3AF;">Đá basalt nóng giúp giãn cơ, giảm đau và thư giãn sâu. Phù hợp sau ngày dài làm việc.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-heading font-bold text-lg" style="color: #F9C80E;">550.000đ</span>
+                <span class="text-xs" style="color: #9CA3AF;">60 phút</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="reveal card-hover rounded-xl overflow-hidden" style="background: #13131F; border: 1px solid #1F2030;">
+            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80" alt="Chăm sóc da mặt cao cấp" class="service-img" loading="lazy">
+            <div class="p-5 lg:p-6">
+              <h3 class="font-heading font-semibold text-base mb-2">Facial Chuyên Sâu</h3>
+              <p class="text-sm leading-relaxed mb-3" style="color: #9CA3AF;">Liệu trình làm sạch sâu, cấp ẩm và trẻ hóa da bằng sản phẩm organic cao cấp từ Pháp.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-heading font-bold text-lg" style="color: #F9C80E;">850.000đ</span>
+                <span class="text-xs" style="color: #9CA3AF;">75 phút</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="reveal card-hover rounded-xl overflow-hidden" style="background: #13131F; border: 1px solid #1F2030;">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80" alt="Aromatherapy massage thư giãn" class="service-img" loading="lazy">
+            <div class="p-5 lg:p-6">
+              <h3 class="font-heading font-semibold text-base mb-2">Aromatherapy Massage</h3>
+              <p class="text-sm leading-relaxed mb-3" style="color: #9CA3AF;">Tinh dầu thiên nhiên kết hợp kỹ thuật massage Thái Lan giúp cân bằng body & mind.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-heading font-bold text-lg" style="color: #F9C80E;">450.000đ</span>
+                <span class="text-xs" style="color: #9CA3AF;">60 phút</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="reveal card-hover rounded-xl overflow-hidden" style="background: #13131F; border: 1px solid #1F2030;">
+            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80" alt="Body scrub tẩy tế bào chết" class="service-img" loading="lazy">
+            <div class="p-5 lg:p-6">
+              <h3 class="font-heading font-semibold text-base mb-2">Body Scrub Organic</h3>
+              <p class="text-sm leading-relaxed mb-3" style="color: #9CA3AF;">Tẩy tế bào chết bằng muối biển & dầu dừa organic, giúp da mềm mịn và sáng bóng tự nhiên.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-heading font-bold text-lg" style="color: #F9C80E;">380.000đ</span>
+                <span class="text-xs" style="color: #9CA3AF;">45 phút</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="reveal card-hover rounded-xl overflow-hidden" style="background: #13131F; border: 1px solid #1F2030;">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600&q=80" alt="Tắm trắng body treatment" class="service-img" loading="lazy">
+            <div class="p-5 lg:p-6">
+              <h3 class="font-heading font-semibold text-base mb-2">Body Wrap Trắng Mịn</h3>
+              <p class="text-sm leading-relaxed mb-3" style="color: #9CA3AF;">Ủ body bằng kem whitening cao cấp từ Nhật Bản, giúp da trắng đều và mềm mại sau 3 lần.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-heading font-bold text-lg" style="color: #F9C80E;">750.000đ</span>
+                <span class="text-xs" style="color: #9CA3AF;">90 phút</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="reveal card-hover rounded-xl overflow-hidden" style="background: #13131F; border: 1px solid #1F2030;">
+            <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=600&q=80" alt="Combo spa cao cấp trọn gói" class="service-img" loading="lazy">
+            <div class="p-5 lg:p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-heading font-semibold text-base">Gói Combo VIP</h3>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold text-black" style="background: #F9C80E;">Tiết kiệm 20%</span>
+              </div>
+              <p class="text-sm leading-relaxed mb-3" style="color: #9CA3AF;">Full body massage + facial + body scrub trong 1 liệu trình 3 tiếng. Trải nghiệm spa hoàn chỉnh.</p>
+              <div class="flex items-center justify-between">
+                <span class="font-heading font-bold text-lg" style="color: #F9C80E;">1.490.000đ</span>
+                <span class="text-xs" style="color: #9CA3AF;">180 phút</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TARGET AUDIENCE ==================== -->
+    <section id="doi-tuong" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="audience-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-6">
+          <h2 id="audience-heading" class="font-heading font-bold" style="font-size: clamp(24px, 4vw, 36px);">Glow & Grace Dành Cho Ai?</h2>
+        </div>
+        <div class="reveal text-center mb-10 lg:mb-14 max-w-xl mx-auto">
+          <p style="color: #9CA3AF;">Mọi người đều xứng đáng được nghỉ ngơi và chăm sóc bản thân — không phân biệt tuổi tác hay giới tính</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 lg:gap-6 max-w-4xl mx-auto">
+          <!-- Audience 1 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="briefcase" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-1">Phụ nữ đi làm bận rộn</h3>
+              <p class="text-sm" style="color: #9CA3AF;">Nhân viên văn phòng, manager cần giải tỏa căng thẳng sau ngày làm việc dài</p>
+            </div>
+          </div>
+
+          <!-- Audience 2 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="crown" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-1">Cô dâu & phụ nữ sắp cưới</h3>
+              <p class="text-sm" style="color: #9CA3AF;">Gói trị liệu đặc biệt giúp bride-to-be rạng rỡ nhất trong ngày trọng đại</p>
+            </div>
+          </div>
+
+          <!-- Audience 3 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="heart" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-1">Cặp đôi muốn trải nghiệm cùng nhau</h3>
+              <p class="text-sm" style="color: #9CA3AF;">Phòng couple massage riêng tư, không gian lãng mạn dành cho 2 người</p>
+            </div>
+          </div>
+
+          <!-- Audience 4 -->
+          <div class="reveal card-hover rounded-xl p-6 lg:p-7 flex gap-4" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 200, 14, 0.12);">
+              <i data-lucide="gift" class="w-6 h-6" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h3 class="font-heading font-semibold text-lg mb-1">Món quà tặng ý nghĩa</h3>
+              <p class="text-sm" style="color: #9CA3AF;">Voucher spa là món quà hoàn hảo cho mẹ, vợ, bạn gái hoặc đối tác kinh doanh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXPERIENCE / TRAIL (TIMELINE) ==================== -->
+    <section id="trai-nghiem" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="trail-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-6">
+          <h2 id="trail-heading" class="font-heading font-bold" style="font-size: clamp(24px, 4vw, 36px);">Trải Nghiệm Tại Glow & Grace</h2>
+        </div>
+        <div class="reveal text-center mb-10 lg:mb-14 max-w-2xl mx-auto">
+          <p class="leading-relaxed" style="color: #9CA3AF;">Quy trình 4 bước chuẩn quốc tế được thiết kế để bạn tận hưởng trọn vẹn từng khoảnh khắc thư giãn</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+          <!-- Step 1 -->
+          <div class="reveal relative flex gap-5 pb-10">
+            <div class="relative flex-shrink-0 z-10">
+              <div class="w-14 h-14 rounded-full flex items-center justify-center font-heading font-extrabold text-black text-lg" style="background-color: #F9C80E;">1</div>
+            </div>
+            <div class="pt-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="font-heading font-semibold text-lg">Chào Đón & Tư Vấn</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-black" style="background: rgba(249, 200, 14, 0.2); color: #F9C80E;">10 phút</span>
+              </div>
+              <p class="text-sm" style="color: #9CA3AF;">Đón tiếp bằng trà thảo mộc, chuyên gia tư vấn liệu trình phù hợp với tình trạng da & cơ thể của bạn.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="reveal relative flex gap-5 pb-10">
+            <div class="relative flex-shrink-0 z-10">
+              <div class="w-14 h-14 rounded-full flex items-center justify-center font-heading font-extrabold text-black text-lg" style="background-color: #F9C80E;">2</div>
+            </div>
+            <div class="pt-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="font-heading font-semibold text-lg">Thay Đồ & Chuẩn Bị</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-black" style="background: rgba(249, 200, 14, 0.2); color: #F9C80E;">5 phút</span>
+              </div>
+              <p class="text-sm" style="color: #9CA3AF;">Phòng trị liệu riêng tư, yên tĩnh với nước hoa hồng và nến thơm. Khăn tắm & đồng phục spa sạch sẽ.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="reveal relative flex gap-5 pb-10">
+            <div class="relative flex-shrink-0 z-10">
+              <div class="w-14 h-14 rounded-full flex items-center justify-center font-heading font-extrabold text-black text-lg" style="background-color: #F9C80E;">3</div>
+            </div>
+            <div class="pt-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="font-heading font-semibold text-lg">Trị Liệu Chuyên Sâu</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-black" style="background: rgba(249, 200, 14, 0.2); color: #F9C80E;">45-90 phút</span>
+              </div>
+              <p class="text-sm" style="color: #9CA3AF;">Chuyên gia thực hiện liệu trình với kỹ thuật chuyên nghiệp. Tận hưởng không gian yên bình, âm nhạc nhẹ nhàng.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="reveal relative flex gap-5">
+            <div class="relative flex-shrink-0 z-10">
+              <div class="w-14 h-14 rounded-full flex items-center justify-center font-heading font-extrabold text-black text-lg" style="background-color: #F9C80E;">4</div>
+            </div>
+            <div class="pt-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="font-heading font-semibold text-lg">Nghỉ Ngơi & Tiễn Biệt</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium text-black" style="background: rgba(249, 200, 14, 0.2); color: #F9C80E;">10 phút</span>
+              </div>
+              <p class="text-sm" style="color: #9CA3AF;">Thư giãn với trà và snack healthy. Chuyên gia chia sẻ tips chăm sóc da tại nhà để kéo dài hiệu quả.</p>
+            </div>
+          </div>
+
+          <!-- Timeline vertical line -->
+          <div class="absolute left-[28px] top-[56px] bottom-[56px] w-0.5 hidden sm:block" style="background: linear-gradient(to bottom, #F9C80E, rgba(249, 200, 14, 0.1));" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SOCIAL PROOF ==================== -->
+    <section id="danh-gia" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="social-proof-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-6">
+          <h2 id="social-proof-heading" class="font-heading font-bold" style="font-size: clamp(24px, 4vw, 36px);">Khách Hàng Nói Gì?</h2>
+        </div>
+        <div class="reveal text-center mb-10 lg:mb-14 max-w-xl mx-auto">
+          <p style="color: #9CA3AF;">Những đánh giá chân thực từ khách hàng đã trải nghiệm tại Glow & Grace Spa</p>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 max-w-5xl mx-auto mb-12 lg:mb-16">
+          <!-- Testimonial 1 -->
+          <div class="reveal card-hover rounded-xl p-6" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="flex items-center gap-1 mb-3" aria-label="5 sao">
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <p class="text-sm leading-relaxed mb-4" style="color: #9CA3AF;">"Sau buổi massage đá nóng, mình cảm thấy như được reset hoàn toàn. Căng thẳng cả tuần tan biến hết. Không gian ở đây rất yên tĩnh và thơm."</p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Avatar Minh Anh" class="team-img" loading="lazy">
+              <div>
+                <p class="font-heading font-semibold text-sm">Minh Anh</p>
+                <p class="text-xs" style="color: #9CA3AF;">Nhân viên văn phòng</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="reveal card-hover rounded-xl p-6" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="flex items-center gap-1 mb-3" aria-label="5 sao">
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <p class="text-sm leading-relaxed mb-4" style="color: #9CA3AF;">"Mình book combo VIP cho mẹ nhân ngày sinh nhật. Mẹ khen không ngớt lời, nói đây là spa tốt nhất mẹ từng đến. Sẽ quay lại nhiều lần nữa!"</p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Avatar Thu Hà" class="team-img" loading="lazy">
+              <div>
+                <p class="font-heading font-semibold text-sm">Thu Hà</p>
+                <p class="text-xs" style="color: #9CA3AF;">Designer</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="reveal card-hover rounded-xl p-6" style="background: #13131F; border: 1px solid #1F2030;">
+            <div class="flex items-center gap-1 mb-3" aria-label="5 sao">
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current" style="color: #F9C80E;" aria-hidden="true"></i>
+            </div>
+            <p class="text-sm leading-relaxed mb-4" style="color: #9CA3AF;">"Phòng couple rất lãng mạn, lần đầu đi spa cùng chồng mà cả hai đều thích mê. Massage couple ở đây là quà tặng hoàn hảo cho cặp đôi."</p>
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Avatar Lan Chi" class="team-img" loading="lazy">
+              <div>
+                <p class="font-heading font-semibold text-sm">Lan Chi</p>
+                <p class="text-xs" style="color: #9CA3AF;">Founder startup</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="reveal max-w-3xl mx-auto text-center">
+          <blockquote>
+            <p class="font-heading font-semibold text-lg lg:text-xl italic leading-relaxed" style="color: #9CA3AF;">
+              "Đến Glow & Grace, bạn không chỉ được massage — bạn được trao gửi khoảnh khắc yêu thương dành cho chính mình."
+            </p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CTA SECTION ==================== -->
+    <section id="dat-lich" class="cta-gradient py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="cta-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-10">
+          <h2 id="cta-heading" class="font-heading font-bold mb-3" style="font-size: clamp(24px, 4vw, 36px);">Đặt Lịch Ngay Hôm Nay</h2>
+          <p class="max-w-md mx-auto" style="color: #9CA3AF;">Để lại thông tin, đội ngũ tư vấn sẽ liên hệ trong 30 phút để xác nhận lịch hẹn</p>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal max-w-lg mx-auto">
+          <form id="register-form" novalidate class="space-y-4 mb-6" aria-label="Form đặt lịch spa">
+            <div>
+              <label for="fullname" class="block text-sm font-medium mb-2">Họ và tên <span style="color: #F9C80E;" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                required
+                placeholder="Nhập họ và tên của bạn"
+                class="w-full px-4 py-3 rounded-xl text-sm transition-colors"
+                style="background: #13131F; border: 1px solid #1F2030; color: #FFFFFF;"
+                aria-required="true"
+                aria-describedby="fullname-error"
+              >
+              <p id="fullname-error" class="text-xs mt-1.5 hidden" style="color: #ef4444;" role="alert">Vui lòng nhập họ và tên.</p>
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium mb-2">Số điện thoại <span style="color: #F9C80E;" aria-hidden="true">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                required
+                placeholder="0xxxxxxxxx"
+                class="w-full px-4 py-3 rounded-xl text-sm transition-colors"
+                style="background: #13131F; border: 1px solid #1F2030; color: #FFFFFF;"
+                aria-required="true"
+                aria-describedby="phone-error"
+              >
+              <p id="phone-error" class="text-xs mt-1.5 hidden" style="color: #ef4444;" role="alert">Vui lòng nhập số điện thoại hợp lệ.</p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium mb-2">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="email@example.com"
+                class="w-full px-4 py-3 rounded-xl text-sm transition-colors"
+                style="background: #13131F; border: 1px solid #1F2030; color: #FFFFFF;"
+                aria-describedby="email-error"
+              >
+              <p id="email-error" class="text-xs mt-1.5 hidden" style="color: #ef4444;" role="alert">Email không hợp lệ.</p>
+            </div>
+
+            <div>
+              <label for="service" class="block text-sm font-medium mb-2">Dịch vụ quan tâm <span style="color: #F9C80E;" aria-hidden="true">*</span></label>
+              <select
+                id="service"
+                name="service"
+                required
+                class="w-full px-4 py-3 rounded-xl text-sm transition-colors appearance-none cursor-pointer"
+                style="background: #13131F; border: 1px solid #1F2030; color: #FFFFFF;"
+                aria-required="true"
+                aria-describedby="service-error"
+              >
+                <option value="" disabled selected>Chọn dịch vụ bạn quan tâm</option>
+                <option value="hot-stone">Massage Đá Nóng</option>
+                <option value="facial">Facial Chuyên Sâu</option>
+                <option value="aroma">Aromatherapy Massage</option>
+                <option value="scrub">Body Scrub Organic</option>
+                <option value="wrap">Body Wrap Trắng Mịn</option>
+                <option value="vip">Gói Combo VIP</option>
+                <option value="couple">Couple Massage</option>
+                <option value="other">Khác / Tư vấn</option>
+              </select>
+              <p id="service-error" class="text-xs mt-1.5 hidden" style="color: #ef4444;" role="alert">Vui lòng chọn dịch vụ.</p>
+            </div>
+
+            <div>
+              <label for="datetime" class="block text-sm font-medium mb-2">Ngày & giờ mong muốn</label>
+              <input
+                type="datetime-local"
+                id="datetime"
+                name="datetime"
+                class="w-full px-4 py-3 rounded-xl text-sm transition-colors"
+                style="background: #13131F; border: 1px solid #1F2030; color: #FFFFFF;"
+              >
+              <p id="datetime-hint" class="text-xs mt-1.5" style="color: #9CA3AF;">Tùy chọn — nếu chưa chắc, để chúng tôi tư vấn giúp bạn.</p>
+            </div>
+
+            <button type="submit" class="btn-primary w-full flex items-center justify-center gap-2 font-semibold text-black py-3.5 rounded-xl text-base" style="background-color: #F9C80E;" aria-label="Đặt lịch spa ngay">
+              Xác Nhận Đặt Lịch
+              <i data-lucide="calendar-check" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+          </form>
+
+          <!-- Success message -->
+          <div id="form-success" class="hidden text-center p-6 rounded-xl mb-6" style="background: rgba(249, 200, 14, 0.1); border: 1px solid rgba(249, 200, 14, 0.3);" role="status" aria-live="polite">
+            <i data-lucide="check-circle" class="w-10 h-10 mx-auto mb-2" style="color: #F9C80E;" aria-hidden="true"></i>
+            <p class="font-heading font-semibold text-white mb-1">Đặt lịch thành công!</p>
+            <p class="text-sm" style="color: #9CA3AF;">Chúng tôi sẽ gọi xác nhận trong 30 phút.</p>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-4 mb-6" aria-hidden="true">
+            <div class="flex-1 h-px" style="background: #1F2030;"></div>
+            <span class="text-xs font-medium" style="color: #9CA3AF;">hoặc</span>
+            <div class="flex-1 h-px" style="background: #1F2030;"></div>
+          </div>
+
+          <!-- Hotline -->
+          <div class="text-center">
+            <a href="tel:0905123456" class="font-heading font-extrabold text-2xl hover:underline" style="color: #F9C80E;" aria-label="Gọi hotline 0905.123.456">
+              &#9742; 0905.123.456
+            </a>
+            <p class="text-sm mt-1" style="color: #9CA3AF;">Hotline & Zalo: 9:00 - 21:00, 7/7</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FAQ SECTION ==================== -->
+    <section id="faq" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="reveal text-center mb-10 lg:mb-14">
+          <h2 id="faq-heading" class="font-heading font-bold" style="font-size: clamp(24px, 4vw, 36px);">Câu Hỏi Thường Gặp</h2>
+        </div>
+
+        <div class="reveal max-w-3xl mx-auto space-y-3">
+          <!-- FAQ 1 -->
+          <details class="rounded-xl" style="background: #13131F; border: 1px solid #1F2030;">
+            <summary class="flex items-center justify-between gap-4 p-5 lg:p-6 cursor-pointer">
+              <span class="font-heading font-semibold text-sm lg:text-base pr-4">Tôi chưa từng đi spa, có phù hợp không?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 chevron" style="color: #F9C80E;" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-content">
+              <div class="px-5 lg:px-6 pb-5 lg:pb-6">
+                <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Hoàn toàn phù hợp! Đội ngũ tư vấn của chúng tôi sẽ lắng nghe và giới thiệu liệu trình phù hợp nhất với nhu cầu và tình trạng của bạn. Đây cũng là cơ hội tuyệt vời để trải nghiệm thư giãn lần đầu tiên.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 2 -->
+          <details class="rounded-xl" style="background: #13131F; border: 1px solid #1F2030;">
+            <summary class="flex items-center justify-between gap-4 p-5 lg:p-6 cursor-pointer">
+              <span class="font-heading font-semibold text-sm lg:text-base pr-4">Có cần đặt lịch trước không?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 chevron" style="color: #F9C80E;" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-content">
+              <div class="px-5 lg:px-6 pb-5 lg:pb-6">
+                <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Chúng tôi khuyến khích đặt lịch trước ít nhất 2-4 tiếng để đảm bảo có phòng và chuyên gia phù hợp. Đặt qua hotline, Zalo hoặc form trên website đều được.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 3 -->
+          <details class="rounded-xl" style="background: #13131F; border: 1px solid #1F2030;">
+            <summary class="flex items-center justify-between gap-4 p-5 lg:p-6 cursor-pointer">
+              <span class="font-heading font-semibold text-sm lg:text-base pr-4">Sản phẩm sử dụng có an toàn không?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 chevron" style="color: #F9C80E;" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-content">
+              <div class="px-5 lg:px-6 pb-5 lg:pb-6">
+                <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Tất cả sản phẩm tại Glow & Grace đều được nhập khẩu chính hãng từ Pháp và Nhật Bản, có chứng nhận an toàn, không chứa paraben hay hóa chất độc hại. Phù hợp với cả da nhạy cảm.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 4 -->
+          <details class="rounded-xl" style="background: #13131F; border: 1px solid #1F2030;">
+            <summary class="flex items-center justify-between gap-4 p-5 lg:p-6 cursor-pointer">
+              <span class="font-heading font-semibold text-sm lg:text-base pr-4">Có chính sách hủy lịch không?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 chevron" style="color: #F9C80E;" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-content">
+              <div class="px-5 lg:px-6 pb-5 lg:pb-6">
+                <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Có. Bạn có thể hủy hoặc đổi lịch miễn phí trước 4 tiếng so với giờ hẹn. Nếu hủy trễ hơn, chúng tôi sẽ giữ deposit (nếu có) cho lần đặt tiếp theo.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 5 -->
+          <details class="rounded-xl" style="background: #13131F; border: 1px solid #1F2030;">
+            <summary class="flex items-center justify-between gap-4 p-5 lg:p-6 cursor-pointer">
+              <span class="font-heading font-semibold text-sm lg:text-base pr-4">Có bãi đỗ xe không?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 chevron" style="color: #F9C80E;" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-content">
+              <div class="px-5 lg:px-6 pb-5 lg:pb-6">
+                <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Có. Glow & Grace có bãi đỗ xe riêng miễn phí cho khách hàng, ngay tại tầng hầm tòa nhà. Thuê xe máy hoặc ô tô đều được đỗ thuận tiện.</p>
+              </div>
+            </div>
+          </details>
+
+          <!-- FAQ 6 -->
+          <details class="rounded-xl" style="background: #13131F; border: 1px solid #1F2030;">
+            <summary class="flex items-center justify-between gap-4 p-5 lg:p-6 cursor-pointer">
+              <span class="font-heading font-semibold text-sm lg:text-base pr-4">Tôi có thể mua voucher làm quà không?</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 flex-shrink-0 chevron" style="color: #F9C80E;" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-content">
+              <div class="px-5 lg:px-6 pb-5 lg:pb-6">
+                <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Hoàn toàn có thể! Voucher spa tại Glow & Grace được thiết kế đẹp mắt, có thể gửi online hoặc nhận bản cứng tại spa. Gọi hotline để được tư vấn và setup voucher theo ngân sách của bạn.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer style="background: #050609;" aria-label="Footer">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-10">
+        <!-- Column 1: Brand -->
+        <div>
+          <a href="#" class="font-heading font-extrabold text-2xl flex items-center gap-2 mb-3 inline-block" style="color: #F9C80E;" aria-label="Glow & Grace Spa - Trang chủ">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="14" cy="14" r="12" stroke="#F9C80E" stroke-width="2"/>
+              <path d="M14 6 C14 6, 10 10, 10 14 C10 17, 12 19, 14 22 C16 19, 18 17, 18 14 C18 10, 14 6, 14 6Z" fill="#F9C80E"/>
+            </svg>
+            Glow & Grace
+          </a>
+          <p class="text-sm leading-relaxed" style="color: #9CA3AF;">Spa cao cấp tại Đà Nẵng. Nơi tỏa sáng vẻ đẹp riêng của bạn với các liệu trình chăm sóc sắc đẹp chuyên nghiệp.</p>
+        </div>
+
+        <!-- Column 2: Contact -->
+        <div>
+          <h3 class="font-heading font-semibold mb-4 text-sm uppercase tracking-wider" style="color: #9CA3AF;">Liên hệ</h3>
+          <ul class="space-y-3 text-sm" style="color: #9CA3AF;">
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: #F9C80E;" aria-hidden="true"></i>
+              123 Ngũ Hành Sơn, Đà Nẵng
+            </li>
+            <li>
+              <a href="tel:0905123456" class="flex items-center gap-2 hover:underline" style="color: #9CA3AF;">
+                <i data-lucide="phone" class="w-4 h-4" style="color: #F9C80E;" aria-hidden="true"></i>
+                0905.123.456
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@glowandgrace.vn" class="flex items-center gap-2 hover:underline" style="color: #9CA3AF;">
+                <i data-lucide="mail" class="w-4 h-4" style="color: #F9C80E;" aria-hidden="true"></i>
+                hello@glowandgrace.vn
+              </a>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="clock" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: #F9C80E;" aria-hidden="true"></i>
+              9:00 - 21:00, 7/7
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div>
+          <h3 class="font-heading font-semibold mb-4 text-sm uppercase tracking-wider" style="color: #9CA3AF;">Dịch vụ</h3>
+          <ul class="space-y-2 text-sm" style="color: #9CA3AF;">
+            <li><a href="#dich-vu" class="hover:underline" style="color: #9CA3AF;">Massage Đá Nóng</a></li>
+            <li><a href="#dich-vu" class="hover:underline" style="color: #9CA3AF;">Facial Chuyên Sâu</a></li>
+            <li><a href="#dich-vu" class="hover:underline" style="color: #9CA3AF;">Aromatherapy</a></li>
+            <li><a href="#dich-vu" class="hover:underline" style="color: #9CA3AF;">Body Scrub & Wrap</a></li>
+            <li><a href="#dich-vu" class="hover:underline" style="color: #9CA3AF;">Couple Massage</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Social -->
+        <div>
+          <h3 class="font-heading font-semibold mb-4 text-sm uppercase tracking-wider" style="color: #9CA3AF;">Theo dõi</h3>
+          <div class="flex gap-3 mb-5">
+            <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors hover:scale-110" style="background: #13131F; border: 1px solid #1F2030;" aria-label="Facebook Glow & Grace Spa" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="facebook" class="w-5 h-5" style="color: #9CA3AF;" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors hover:scale-110" style="background: #13131F; border: 1px solid #1F2030;" aria-label="Instagram Glow & Grace Spa" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="instagram" class="w-5 h-5" style="color: #9CA3AF;" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors hover:scale-110" style="background: #13131F; border: 1px solid #1F2030;" aria-label="TikTok Glow & Grace Spa" target="_blank" rel="noopener noreferrer">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.97a8.27 8.27 0 0 0 4.83 1.55V7.16a4.85 4.85 0 0 1-1.07-.47z" fill="#9CA3AF"/>
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors hover:scale-110" style="background: #13131F; border: 1px solid #1F2030;" aria-label="YouTube Glow & Grace Spa" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="youtube" class="w-5 h-5" style="color: #9CA3AF;" aria-hidden="true"></i>
+            </a>
+          </div>
+          <!-- Zalo contact -->
+          <a href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors" style="background: rgba(249, 200, 14, 0.12); border: 1px solid rgba(249, 200, 14, 0.25); color: #F9C80E;" aria-label="Liên hệ Zalo Glow & Grace Spa" target="_blank" rel="noopener noreferrer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#F9C80E" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM8.5 8C9.33 8 10 8.67 10 9.5C10 10.33 9.33 11 8.5 11C7.67 11 7 10.33 7 9.5C7 8.67 7.67 8 8.5 8ZM12 17.5C9.67 17.5 7.71 16.19 6.89 14H15.11C14.29 16.19 12.33 17.5 10 17.5H12ZM12 15C13.1 15 14 14.1 14 13C14 11.9 13.1 11 12 11C10.9 11 10 11.9 10 13C10 14.1 10.9 15 12 15ZM15.5 11C16.33 11 17 10.33 17 9.5C17 8.67 16.33 8 15.5 8C14.67 8 14 8.67 14 9.5C14 10.33 14.67 11 15.5 11Z"/>
+            </svg>
+            Zalo: 0905.123.456
+          </a>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t py-6" style="border-color: #1F2030;">
+        <p class="text-sm text-center" style="color: #9CA3AF;">
+          &copy; 2026 Glow & Grace Spa. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Lucide icons init
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+
+    // 2. Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+        menuToggle.setAttribute('aria-label', isOpen ? 'Đóng menu' : 'Mở menu');
+
+        const iconName = isOpen ? 'x' : 'menu';
+        if (typeof lucide !== 'undefined') {
+          mobileMenu.querySelectorAll('[data-lucide]').forEach(el => el.remove());
+          const icon = document.createElement('i');
+          icon.setAttribute('data-lucide', iconName);
+          icon.className = 'w-6 h-6';
+          icon.setAttribute('aria-hidden', 'true');
+          menuToggle.innerHTML = '';
+          menuToggle.appendChild(icon);
+          lucide.createIcons();
+        }
+      });
+
+      mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Mở menu');
+        });
+      });
+    }
+
+    // 3. Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.pageYOffset > 50);
+    }, { passive: true });
+
+    // 4. Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 5. Counter animation
+    const counters = document.querySelectorAll('.counter-value');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1500;
+          const start = performance.now();
+
+          const animate = (now) => {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.round(eased * target);
+            el.textContent = current + suffix;
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            }
+          };
+          requestAnimationFrame(animate);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+
+    // 6. Form validation & submission
+    const registerForm = document.getElementById('register-form');
+    const formSuccess = document.getElementById('form-success');
+
+    function showError(inputId, show) {
+      const error = document.getElementById(inputId + '-error');
+      if (error) {
+        error.classList.toggle('hidden', !show);
+      }
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.style.borderColor = show ? '#ef4444' : '#1F2030';
+      }
+    }
+
+    function validateEmail(email) {
+      return !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validatePhone(phone) {
+      if (!phone) return false;
+      return /^0\d{9,10}$/.test(phone.replace(/\s/g, ''));
+    }
+
+    if (registerForm) {
+      const fullnameInput = document.getElementById('fullname');
+      const phoneInput = document.getElementById('phone');
+      const emailInput = document.getElementById('email');
+      const serviceInput = document.getElementById('service');
+
+      fullnameInput.addEventListener('blur', () => {
+        showError('fullname', !fullnameInput.value.trim());
+      });
+      phoneInput.addEventListener('blur', () => {
+        showError('phone', !validatePhone(phoneInput.value));
+      });
+      emailInput.addEventListener('blur', () => {
+        showError('email', !validateEmail(emailInput.value));
+      });
+      serviceInput.addEventListener('blur', () => {
+        showError('service', !serviceInput.value);
+      });
+
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+
+        if (!fullnameInput.value.trim()) {
+          showError('fullname', true);
+          valid = false;
+        } else {
+          showError('fullname', false);
+        }
+
+        if (!validatePhone(phoneInput.value)) {
+          showError('phone', true);
+          valid = false;
+        } else {
+          showError('phone', false);
+        }
+
+        if (!validateEmail(emailInput.value)) {
+          showError('email', true);
+          valid = false;
+        } else {
+          showError('email', false);
+        }
+
+        if (!serviceInput.value) {
+          showError('service', true);
+          valid = false;
+        } else {
+          showError('service', false);
+        }
+
+        if (valid) {
+          registerForm.classList.add('hidden');
+          formSuccess.classList.remove('hidden');
+          if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
